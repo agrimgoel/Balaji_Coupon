@@ -1,93 +1,109 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Shree Balaji Inverter & Battery — Exclusive Offers</title>
-  <meta name="description" content="Register at Shree Balaji Inverter & Battery and win exclusive discount coupons on Solar & Battery systems. Limited time offer!" />
-  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="description"
+    content="Register at Shree Balaji Inverter & Battery and win exclusive discount coupons on Solar & Battery systems." />
+  <meta name="theme-color" content="#0D0D1A" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
 
-  <!-- ===================== AMBIENT BACKGROUND ===================== -->
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-orb orb-3"></div>
+  <!-- PARTICLE CANVAS -->
+  <canvas id="particleCanvas"></canvas>
 
-  <!-- ===================== TOP HEADER ===================== -->
+  <!-- AMBIENT ORBS -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+
+  <!-- ===================== HEADER ===================== -->
   <header class="app-header">
     <div class="header-logo">
-      <span class="logo-icon">⚡</span>
+      <div class="logo-bolt">⚡</div>
       <div class="logo-text">
         <span class="logo-main">SHREE BALAJI</span>
         <span class="logo-sub">Inverter &amp; Battery</span>
       </div>
     </div>
-    <button class="admin-gear-btn" id="adminGearBtn" title="Admin Panel" aria-label="Admin Panel">⚙️</button>
+    <button class="admin-gear-btn" id="adminGearBtn" title="Admin Panel" aria-label="Admin Panel">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+    </button>
   </header>
 
-  <!-- ===================== MAIN APP WRAPPER ===================== -->
+  <!-- ===================== MAIN ===================== -->
   <main class="app-main">
 
-    <!-- ===== SCREEN 0: REGISTRATION FORM ===== -->
+    <!-- SCREEN 0: REGISTRATION -->
     <section class="screen active" id="screen-register">
       <div class="screen-inner">
-        <div class="glass-card">
-          <div class="card-badge pulse-badge">🎁 LIMITED OFFER</div>
-          <h1 class="card-title">Win Exclusive Discounts!</h1>
-          <p class="card-subtitle">Register below &amp; take a quick 2-step quiz to unlock your <strong>special coupon</strong>.</p>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          LIMITED TIME OFFER
+        </div>
+        <h1 class="hero-title">Win <span class="gradient-text">Exclusive</span><br>Discounts!</h1>
+        <p class="hero-sub">Register below &amp; take a quick 2-step quiz<br>to unlock your <strong>special
+            coupon</strong>.</p>
 
-          <form id="registerForm" novalidate>
+        <div class="glass-card form-card">
+          <div id="registerForm">
             <div class="form-group" id="group-name">
-              <label class="form-label" for="inputName">👤 Full Name</label>
-              <input
-                type="text"
-                id="inputName"
-                class="form-input"
-                placeholder="Enter your full name"
-                autocomplete="name"
-                maxlength="60"
-              />
+              <label class="form-label" for="inputName">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                Full Name
+              </label>
+              <input type="text" id="inputName" class="form-input" placeholder="Enter your full name"
+                autocomplete="name" maxlength="60" />
               <span class="form-error" id="err-name"></span>
             </div>
-
             <div class="form-group" id="group-phone">
-              <label class="form-label" for="inputPhone">📱 Mobile Number</label>
-              <input
-                type="tel"
-                id="inputPhone"
-                class="form-input"
-                placeholder="10-digit mobile number"
-                autocomplete="tel"
-                maxlength="10"
-                inputmode="numeric"
-              />
+              <label class="form-label" for="inputPhone">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.29 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16z" />
+                </svg>
+                Mobile Number
+              </label>
+              <input type="tel" id="inputPhone" class="form-input" placeholder="10-digit mobile number"
+                autocomplete="tel" maxlength="10" inputmode="numeric" />
               <span class="form-error" id="err-phone"></span>
             </div>
-
             <div class="form-group" id="group-address">
-              <label class="form-label" for="inputAddress">📍 Address</label>
-              <textarea
-                id="inputAddress"
-                class="form-input form-textarea"
-                placeholder="House no., Street, City, State"
-                autocomplete="street-address"
-                maxlength="200"
-                rows="3"
-              ></textarea>
+              <label class="form-label" for="inputAddress">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Address
+              </label>
+              <textarea id="inputAddress" class="form-input form-textarea" placeholder="House no., Street, City, State"
+                autocomplete="street-address" maxlength="200" rows="3"></textarea>
               <span class="form-error" id="err-address"></span>
             </div>
-
-            <button type="submit" class="btn btn-primary btn-full pulse-btn" id="registerBtn">
-              <span class="btn-icon">🚀</span>
-              Register &amp; Start Quiz
+            <button type="button" class="btn btn-primary btn-full" id="registerBtn">
+              <span>Register &amp; Start Quiz</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
             </button>
-          </form>
-
+          </div>
           <div class="loading-overlay hidden" id="loadingOverlay">
             <div class="spinner"></div>
             <p>Verifying your details…</p>
@@ -95,118 +111,137 @@
         </div>
 
         <div class="trust-bar">
-          <span>✅ 100% Free</span>
-          <span>🔒 Secure</span>
-          <span>⚡ Instant Coupon</span>
+          <div class="trust-item"><span class="trust-icon">✅</span> 100% Free</div>
+          <div class="trust-sep"></div>
+          <div class="trust-item"><span class="trust-icon">🔒</span> Secure</div>
+          <div class="trust-sep"></div>
+          <div class="trust-item"><span class="trust-icon">⚡</span> Instant Coupon</div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SCREEN 1: QUIZ — QUESTION 1 ===== -->
+    <!-- SCREEN 1: QUIZ Q1 -->
     <section class="screen" id="screen-q1">
       <div class="screen-inner">
-        <div class="quiz-progress">
-          <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
-          <span class="progress-label">Question 1 of 2</span>
+        <div class="quiz-header">
+          <div class="progress-track">
+            <div class="progress-fill" style="width:50%"></div>
+          </div>
+          <span class="progress-label">Question <strong>1</strong> of 2</span>
         </div>
         <div class="glass-card quiz-card">
-          <div class="quiz-emoji">🏠</div>
-          <h2 class="quiz-question">Do you have a House?</h2>
+          <div class="quiz-emoji-wrap">🏠</div>
+          <h2 class="quiz-q">Do you have a House?</h2>
           <p class="quiz-hint">Answer honestly to claim your exclusive discount!</p>
           <div class="quiz-options">
-            <button class="btn btn-option" id="q1Yes">✅ YES — I have a house</button>
-            <button class="btn btn-option btn-option-no" id="q1No">❌ NO — I don't</button>
+            <button class="btn btn-option" id="q1Yes">
+              <span class="opt-icon">✅</span>
+              <span>YES — I have a house</span>
+            </button>
+            <button class="btn btn-option btn-option-no" id="q1No">
+              <span class="opt-icon">❌</span>
+              <span>NO — I don't</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SCREEN 2: QUIZ — QUESTION 2 ===== -->
+    <!-- SCREEN 2: QUIZ Q2 -->
     <section class="screen" id="screen-q2">
       <div class="screen-inner">
-        <div class="quiz-progress">
-          <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
-          <span class="progress-label">Question 2 of 2</span>
+        <div class="quiz-header">
+          <div class="progress-track">
+            <div class="progress-fill" style="width:100%"></div>
+          </div>
+          <span class="progress-label">Question <strong>2</strong> of 2</span>
         </div>
         <div class="glass-card quiz-card">
-          <div class="quiz-emoji">💡</div>
-          <h2 class="quiz-question">Do you use Electricity?</h2>
+          <div class="quiz-emoji-wrap">💡</div>
+          <h2 class="quiz-q">Do you use Electricity?</h2>
           <p class="quiz-hint">One more step to unlock your coupon!</p>
           <div class="quiz-options">
-            <button class="btn btn-option" id="q2Yes">✅ YES — I use electricity</button>
-            <button class="btn btn-option btn-option-no" id="q2No">❌ NO — I don't</button>
+            <button class="btn btn-option" id="q2Yes">
+              <span class="opt-icon">✅</span>
+              <span>YES — I use electricity</span>
+            </button>
+            <button class="btn btn-option btn-option-no" id="q2No">
+              <span class="opt-icon">❌</span>
+              <span>NO — I don't</span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== SCREEN 3: CONGRATULATIONS + REWARD SELECTION ===== -->
+    <!-- SCREEN 3: REWARD SELECTION -->
     <section class="screen" id="screen-congrats">
       <div class="screen-inner">
-        <div class="glass-card congrats-card">
-          <div class="confetti-row">🎉🎊🎉</div>
-          <h2 class="congrats-title">Congratulations!</h2>
-          <p class="congrats-subtitle">You've qualified for a <strong>Special Promotional Offer</strong> from Shree Balaji Inverter &amp; Battery!</p>
-          <p class="reward-prompt">👇 Choose <strong>ONE</strong> reward below:</p>
-
-          <div class="reward-cards" id="rewardCards">
-            <!-- SOLAR CARD -->
-            <button class="reward-card" id="rewardSolar" aria-label="Select Solar Discount">
-              <div class="reward-icon">☀️</div>
-              <div class="reward-label">SOLAR DISCOUNT</div>
-              <div class="reward-amount">₹5,100 OFF</div>
-              <div class="reward-desc">On Solar Installation Above 3KW</div>
-              <div class="reward-code-preview">Code: KAWAR5100</div>
-            </button>
-
-            <!-- BATTERY CARD -->
-            <button class="reward-card" id="rewardBattery" aria-label="Select Battery Discount">
-              <div class="reward-icon">🔋</div>
-              <div class="reward-label">BATTERY DISCOUNT</div>
-              <div class="reward-amount">₹501 OFF</div>
-              <div class="reward-desc">On Lead &amp; Lithium House Battery — Any Brand</div>
-              <div class="reward-code-preview">Code: KAWAR501</div>
-            </button>
-          </div>
+        <div class="congrats-hero">
+          <div class="congrats-badge">🎉 You Qualified!</div>
+          <h2 class="congrats-title">Congratulations <span id="congratsName"></span>!</h2>
+          <p class="congrats-sub">You've earned a <strong>Special Promotional Offer</strong>.<br>Choose
+            <strong>ONE</strong> reward below:</p>
+        </div>
+        <div class="reward-grid" id="rewardCards">
+          <button class="reward-card" id="rewardSolar" aria-label="Select Solar Discount">
+            <div class="reward-glow solar-glow"></div>
+            <div class="reward-icon-wrap">☀️</div>
+            <div class="reward-tag">SOLAR DISCOUNT</div>
+            <div class="reward-amount">₹5,100 <span>OFF</span></div>
+            <div class="reward-desc">On Solar Installation Above 3KW</div>
+            <div class="reward-cta">Select This Offer →</div>
+          </button>
+          <button class="reward-card" id="rewardBattery" aria-label="Select Battery Discount">
+            <div class="reward-glow battery-glow"></div>
+            <div class="reward-icon-wrap">🔋</div>
+            <div class="reward-tag">BATTERY DISCOUNT</div>
+            <div class="reward-amount">₹501 <span>OFF</span></div>
+            <div class="reward-desc">On Lead &amp; Lithium Battery — Any Brand</div>
+            <div class="reward-cta">Select This Offer →</div>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- ===== SCREEN 4: COUPON DISPLAY ===== -->
+    <!-- SCREEN 4: COUPON DISPLAY -->
     <section class="screen" id="screen-coupon">
       <div class="screen-inner">
+        <canvas id="celebrationCanvas"></canvas>
         <div class="glass-card coupon-card">
-          <div class="coupon-top">
-            <span class="coupon-star">⭐</span>
-            <h2 class="coupon-title">Your Coupon is Ready!</h2>
-            <span class="coupon-star">⭐</span>
-          </div>
-
-          <div class="coupon-body">
-            <p class="coupon-reward-label" id="couponRewardLabel"></p>
-            <div class="coupon-code-box" id="couponCodeBox">
+          <div class="coupon-top-glow"></div>
+          <div class="coupon-stars">⭐ ⭐ ⭐</div>
+          <h2 class="coupon-title">Your Coupon is Ready!</h2>
+          <div class="coupon-reward-label" id="couponRewardLabel"></div>
+          <div class="coupon-box">
+            <div class="coupon-code-inner">
               <span class="coupon-code-text" id="couponCodeText"></span>
-              <button class="btn-copy" id="copyCouponBtn" title="Copy Code">📋 Copy</button>
             </div>
-            <p class="coupon-warning">⚠️ Offer claimed. <strong>Only one coupon per phone number.</strong></p>
-          </div>
-
-          <!-- REDEEM BUTTON -->
-          <div class="redeem-section">
-            <p class="redeem-label">🏪 When you visit our store, press below:</p>
-            <button class="btn btn-redeem pulse-btn" id="redeemBtn">
-              ✅ Mark Coupon as REDEEMED
+            <button class="btn-copy" id="copyCouponBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copy
             </button>
-            <p class="redeem-warning hidden" id="redeemWarning">
-              🔒 This coupon has been <strong>marked as redeemed</strong>. It cannot be used again.
-            </p>
           </div>
-
-          <div class="coupon-details">
-            <p><strong>Name:</strong> <span id="couponName"></span></p>
-            <p><strong>Phone:</strong> <span id="couponPhone"></span></p>
+          <p class="coupon-warning">⚠️ Only one coupon per phone number.</p>
+          <div class="coupon-info-row">
+            <div class="coupon-info-item">
+              <span class="info-label">Name</span>
+              <span class="info-value" id="couponName"></span>
+            </div>
+            <div class="coupon-info-item">
+              <span class="info-label">Phone</span>
+              <span class="info-value" id="couponPhone"></span>
+            </div>
           </div>
-
+          <div class="coupon-footer-note">
+            <div class="store-redeem-title">🏪 Redeem At</div>
+            <div class="store-name">SHREE BALAJI INVERTER AND BATTERY</div>
+            <div class="store-address">📍 Tibra Road, Modinagar</div>
+            <div class="store-note">Show this coupon to our staff at the store to avail your discount.</div>
+          </div>
           <div class="loading-overlay hidden" id="couponLoadingOverlay">
             <div class="spinner"></div>
             <p>Saving your data…</p>
@@ -215,61 +250,77 @@
       </div>
     </section>
 
-    <!-- ===== SCREEN 5: ALREADY REGISTERED ===== -->
+    <!-- SCREEN 5: DUPLICATE -->
     <section class="screen" id="screen-duplicate">
       <div class="screen-inner">
-        <div class="glass-card error-card">
-          <div class="error-icon">🚫</div>
-          <h2 class="error-title">Already Registered!</h2>
-          <p class="error-message">This phone number has <strong>already been used</strong> to claim a coupon. Only one registration is allowed per phone number.</p>
-          <p class="error-sub">If you think this is a mistake, please contact us at the store.</p>
-          <button class="btn btn-secondary" id="duplicateBackBtn">← Go Back</button>
+        <div class="glass-card status-card error-card">
+          <div class="status-icon">🚫</div>
+          <h2 class="status-title">Already Registered!</h2>
+          <p class="status-msg">This phone number has <strong>already been used</strong> to claim a coupon. Only one
+            registration is allowed per phone number.</p>
+          <p class="status-sub">If you think this is a mistake, please contact us at the store.</p>
+          <button class="btn btn-outline" id="duplicateBackBtn">← Go Back</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== SCREEN 6: WRONG ANSWER ===== -->
+    <!-- SCREEN 6: WRONG ANSWER -->
     <section class="screen" id="screen-wrong">
       <div class="screen-inner">
-        <div class="glass-card error-card">
-          <div class="error-icon">❌</div>
-          <h2 class="error-title">Oops! Wrong Answer</h2>
-          <p class="error-message">Solar and Battery systems require an electricity connection to function. Please try again with a correct answer!</p>
+        <div class="glass-card status-card">
+          <div class="status-icon">❌</div>
+          <h2 class="status-title">Oops! Wrong Answer</h2>
+          <p class="status-msg">Solar and Battery systems require an electricity connection to function. Please try
+            again!</p>
           <button class="btn btn-primary" id="wrongRetryBtn">🔄 Try Again</button>
         </div>
       </div>
     </section>
 
-    <!-- ===== ADMIN PANEL ===== -->
+    <!-- SCREEN 7: ADMIN PANEL -->
     <section class="screen" id="screen-admin">
-      <div class="screen-inner admin-screen">
+      <div class="screen-inner admin-screen-inner">
         <div class="glass-card admin-card">
           <div class="admin-header">
-            <h2 class="admin-title">🔐 Admin Panel</h2>
-            <button class="btn-close-admin" id="closeAdminBtn" title="Close">✕</button>
+            <div class="admin-title-row">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <h2 class="admin-title">Admin Panel</h2>
+            </div>
+            <button class="btn-close-admin" id="closeAdminBtn">✕</button>
           </div>
-
-          <!-- Admin Login -->
           <div id="adminLoginSection">
-            <p class="admin-subtitle">Enter admin password to access lead data</p>
+            <p class="admin-subtitle">Enter password to access lead data</p>
             <div class="form-group">
-              <input type="password" id="adminPasswordInput" class="form-input" placeholder="Enter admin password" autocomplete="current-password" />
+              <input type="password" id="adminPasswordInput" class="form-input" placeholder="Admin password"
+                autocomplete="current-password" />
               <span class="form-error" id="err-adminPass"></span>
             </div>
-            <button class="btn btn-primary btn-full" id="adminLoginBtn">🔓 Unlock Admin Panel</button>
+            <div class="lock-notice hidden" id="lockNotice">
+              🔒 Too many wrong attempts. Try again in <strong id="lockCountdown">30</strong>s
+            </div>
+            <button class="btn btn-primary btn-full" id="adminLoginBtn">Unlock Admin Panel</button>
+            <div class="attempt-dots" id="attemptDots">
+              <span class="dot" id="dot1"></span>
+              <span class="dot" id="dot2"></span>
+              <span class="dot" id="dot3"></span>
+            </div>
           </div>
-
-          <!-- Admin Dashboard -->
           <div id="adminDashboard" class="hidden">
-            <div class="admin-controls">
+            <div class="admin-top-row">
               <div class="admin-stats" id="adminStats"></div>
-              <button class="btn btn-secondary btn-sm" id="syncLeadsBtn">🔄 Sync Leads</button>
+              <button class="btn btn-sm btn-outline" id="syncLeadsBtn">🔄 Sync Leads</button>
             </div>
-
             <div class="admin-search-bar">
-              <input type="search" id="adminSearch" class="form-input" placeholder="🔍 Search by name or phone…" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input type="search" id="adminSearch" class="form-input search-input"
+                placeholder="Search by name or phone…" />
             </div>
-
             <div class="admin-table-wrapper">
               <table class="admin-table" id="adminTable">
                 <thead>
@@ -282,17 +333,19 @@
                     <th>Coupon</th>
                     <th>Time</th>
                     <th>Redeemed</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody id="adminTableBody">
-                  <tr><td colspan="8" class="table-empty">Press "Sync Leads" to load data</td></tr>
+                  <tr>
+                    <td colspan="9" class="table-empty">Press "Sync Leads" to load data</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
-
             <div class="loading-overlay hidden" id="adminLoadingOverlay">
               <div class="spinner"></div>
-              <p>Fetching leads from Google Sheets…</p>
+              <p>Fetching leads…</p>
             </div>
           </div>
         </div>
@@ -301,16 +354,17 @@
 
   </main>
 
-  <!-- ===== MODAL: ARE YOU KIDDING? ===== -->
+  <!-- MODAL: JOKE -->
   <div class="modal-overlay hidden" id="jokeModal">
     <div class="modal-box glass-card">
       <div class="modal-emoji">😂</div>
-      <h3 class="modal-title">ARE YOU KIDDING BUDDY?!</h3>
-      <p class="modal-text">You don't have a house?! Don't worry — you'll need one soon enough. Let's continue anyway!</p>
-      <button class="btn btn-primary" id="jokeModalYesBtn">😄 YES, Let's Continue!</button>
+      <h3 class="modal-title">ARE YOU KIDDING?!</h3>
+      <p class="modal-text">You don't have a house?! Don't worry — you'll need one soon. Let's continue anyway!</p>
+      <button class="btn btn-primary" id="jokeModalYesBtn">😄 Let's Continue!</button>
     </div>
   </div>
 
   <script src="app.js"></script>
 </body>
+
 </html>
